@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* =====================================
+   PayFlow Pro Design System
+   ===================================== */
+
+:root {
+  /* Color Palette */
+  --ink-black: #01161E;
+  --dark-teal: #124559;
+  --air-force-blue: #598392;
+  --ash-grey: #AEC3B0;
+  --beige: #EFF6E0;
+  --error-red: #D64550;
+  --warning-orange: #E87F3A;
+  --white: #FFFFFF;
+
+  /* Light Mode (default) */
+  --background: var(--beige);
+  --surface: var(--white);
+  --surface-elevated: var(--white);
+  --text-primary: var(--ink-black);
+  --text-secondary: var(--dark-teal);
+  --text-muted: var(--air-force-blue);
+  --border: rgba(1, 22, 30, 0.1);
+  --border-strong: rgba(1, 22, 30, 0.2);
+
+  /* Interactive States */
+  --primary: var(--air-force-blue);
+  --primary-hover: #4a7382;
+  --secondary: var(--dark-teal);
+  --secondary-hover: #0e3a4a;
+  --success: var(--ash-grey);
+  --error: var(--error-red);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(1, 22, 30, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(1, 22, 30, 0.08), 0 2px 4px -2px rgba(1, 22, 30, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(1, 22, 30, 0.1), 0 4px 6px -4px rgba(1, 22, 30, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(1, 22, 30, 0.1), 0 8px 10px -6px rgba(1, 22, 30, 0.05);
+
+  /* Animation Easings */
+  --ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0.0, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+  --topnav-height: 64px;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --background: var(--ink-black);
+  --surface: var(--dark-teal);
+  --surface-elevated: #1a5066;
+  --text-primary: var(--beige);
+  --text-secondary: var(--ash-grey);
+  --text-muted: var(--air-force-blue);
+  --border: rgba(239, 246, 224, 0.1);
+  --border-strong: rgba(239, 246, 224, 0.2);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+}
+
+@theme inline {
+  --color-ink-black: var(--ink-black);
+  --color-dark-teal: var(--dark-teal);
+  --color-air-force-blue: var(--air-force-blue);
+  --color-ash-grey: var(--ash-grey);
+  --color-beige: var(--beige);
+  --color-error-red: var(--error-red);
+  --color-warning-orange: var(--warning-orange);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-success: var(--success);
+  --color-error: var(--error);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+/* Focus States */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Selection */
+::selection {
+  background: var(--primary);
+  color: var(--beige);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Loading Skeleton Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+      var(--border) 25%,
+      var(--border-strong) 50%,
+      var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-gentle {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Count Up Animation */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ripple Effect */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+.ripple:active::after {
+  transform: scale(4);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Utility Classes */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, var(--dark-teal) 0%, var(--air-force-blue) 100%);
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, var(--ash-grey) 0%, #8fb59b 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--dark-teal) 0%, var(--air-force-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
